@@ -1,0 +1,77 @@
+// ============================================
+// SIDEBAR COMPONENT
+// ============================================
+
+.sidebar {
+  display: none;
+  width: $sidebar-width;
+  background-color: $bg-primary;
+  border-right: 1px solid $border-color;
+  height: calc(100vh - $header-height);
+  position: sticky;
+  top: $header-height;
+  overflow-y: auto;
+  order: 1;
+  
+  @include breakpoint('lg') {
+    display: block;
+  }
+}
+
+// ============================================
+// SIDEBAR NAVIGATION
+// ============================================
+
+.sidebar__nav {
+  padding: $spacing-lg 0;
+}
+
+.sidebar-menu {
+  list-style: none;
+}
+
+.sidebar-item {
+  &.active .sidebar-link {
+    background-color: rgba($primary-color, 0.1);
+    color: $primary-color;
+    border-right: 3px solid $primary-color;
+  }
+}
+
+.sidebar-link {
+  @include flex-center;
+  gap: $spacing-md;
+  padding: $spacing-md $spacing-lg;
+  color: $text-secondary;
+  font-weight: $font-weight-medium;
+  transition: all $transition-base;
+  border-right: 3px solid transparent;
+  
+  &:hover {
+    background-color: $bg-tertiary;
+    color: $primary-color;
+    padding-right: $spacing-xl;
+  }
+  
+  .icon {
+    font-size: $font-size-xl;
+  }
+  
+  .label {
+    flex: 1;
+  }
+}
+
+// ============================================
+// SIDEBAR RESPONSIVE - MOBILE MENU
+// ============================================
+
+// Mobile menu toggle (for future JavaScript enhancement)
+.sidebar-toggle {
+  display: none;
+  position: fixed;
+  bottom: $spacing-xl;
+  right: $spacing-xl;
+  z-index: 101;
+}
+

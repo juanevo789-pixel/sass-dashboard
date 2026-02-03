@@ -1,0 +1,75 @@
+// ============================================
+// LAYOUT & DASHBOARD STRUCTURE
+// ============================================
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $bg-secondary;
+}
+
+.dashboard__wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  
+  @include breakpoint('lg') {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+}
+
+// ============================================
+// MAIN CONTENT AREA
+// ============================================
+
+.main-content {
+  flex: 1;
+  width: 100%;
+  padding: $spacing-lg;
+  overflow-y: auto;
+  order: 2;
+  
+  @include breakpoint('sm') {
+    padding: $spacing-xl $spacing-lg;
+  }
+  
+  @include breakpoint('md') {
+    padding: $spacing-2xl $spacing-xl;
+  }
+  
+  @include breakpoint('lg') {
+    padding: $spacing-3xl;
+    order: 2;
+  }
+}
+
+.main-content__container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+}
+
+// ============================================
+// PAGE TITLE
+// ============================================
+
+.page-title {
+  @include heading-style($font-size-2xl, $font-weight-bold);
+  margin-bottom: $spacing-2xl;
+  color: $text-primary;
+  
+  @include breakpoint('md') {
+    @include heading-style($font-size-3xl, $font-weight-bold);
+    margin-bottom: $spacing-3xl;
+  }
+}
+
+// ============================================
+// RESPONSIVE GRID FOR STATS
+// ============================================
+
+// Mobile: 1 column - default from cards.scss
+// Small devices: 2 columns - handled in cards.scss
+// Medium devices and up: handled in cards.scss

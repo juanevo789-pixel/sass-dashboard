@@ -1,0 +1,80 @@
+// ============================================
+// SASS DASHBOARD - MAIN STYLESHEET
+// ============================================
+// This file demonstrates SASS best practices including:
+// - Variables for consistent theming
+// - Mixins for reusable style blocks
+// - Imports for modular organization
+// - Extend rules for efficient CSS output
+// - Responsive design with media queries
+
+// ============================================
+// CONFIGURATION & UTILITIES
+// ============================================
+
+// Import variables (colors, typography, spacing)
+@import 'variables';
+
+// Import reusable mixins (responsive, flexbox, buttons, etc.)
+@import 'mixins';
+
+// Import base styles (reset, normalization, utility classes)
+@import 'base';
+
+// ============================================
+// COMPONENT IMPORTS
+// ============================================
+
+// Import all component styles
+@import 'components/header';
+@import 'components/sidebar';
+@import 'components/layout';
+@import 'components/buttons';
+@import 'components/cards';
+
+// ============================================
+// RESPONSIVE UTILITIES
+// ============================================
+
+// Responsive display utilities
+.hidden-mobile {
+  @media (max-width: $breakpoint-md - 1px) {
+    display: none !important;
+  }
+}
+
+.hidden-tablet {
+  @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1px) {
+    display: none !important;
+  }
+}
+
+.hidden-desktop {
+  @media (min-width: $breakpoint-lg) {
+    display: none !important;
+  }
+}
+
+.visible-mobile {
+  display: none;
+  
+  @media (max-width: $breakpoint-md - 1px) {
+    display: block;
+  }
+}
+
+.visible-tablet {
+  display: none;
+  
+  @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg - 1px) {
+    display: block;
+  }
+}
+
+.visible-desktop {
+  display: none;
+  
+  @media (min-width: $breakpoint-lg) {
+    display: block;
+  }
+}

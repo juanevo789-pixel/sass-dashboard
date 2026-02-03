@@ -1,0 +1,146 @@
+// ============================================
+// STAT CARD COMPONENT
+// ============================================
+
+.stat-card {
+  @include card-style;
+  padding: $spacing-xl;
+  
+  // Using EXTEND to share hover behavior
+  &:hover {
+    border-color: $primary-color;
+  }
+  
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-lg;
+  }
+  
+  &__title {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $text-secondary;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  
+  &__icon {
+    font-size: $font-size-2xl;
+  }
+  
+  &__value {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $text-primary;
+    margin-bottom: $spacing-md;
+  }
+  
+  &__change {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    
+    &.positive {
+      color: $success;
+    }
+    
+    &.negative {
+      color: $danger;
+    }
+  }
+}
+
+// ============================================
+// STATS SECTION
+// ============================================
+
+.stats-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $spacing-xl;
+  margin-bottom: $spacing-3xl;
+  
+  @include breakpoint('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include breakpoint('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include breakpoint('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+// ============================================
+// ACTIVITY SECTION
+// ============================================
+
+.activity-section {
+  @include card-style;
+  padding: $spacing-xl;
+  margin-top: $spacing-2xl;
+  
+  h3 {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+  }
+}
+
+// ============================================
+// ACTIVITY TABLE
+// ============================================
+
+.activity-table {
+  width: 100%;
+  border-collapse: collapse;
+  
+  thead {
+    background-color: $bg-tertiary;
+  }
+  
+  th {
+    padding: $spacing-md $spacing-lg;
+    text-align: left;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    color: $text-primary;
+    border-bottom: 1px solid $border-color;
+  }
+  
+  td {
+    padding: $spacing-md $spacing-lg;
+    border-bottom: 1px solid $border-color;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+  
+  tbody tr {
+    transition: background-color $transition-base;
+    
+    &:hover {
+      background-color: $bg-tertiary;
+    }
+  }
+  
+  @include breakpoint('md') {
+    // Table is responsive on mobile
+  }
+}
+
+// ============================================
+// ACTIONS SECTION
+// ============================================
+
+.actions-section {
+  @include card-style;
+  padding: $spacing-xl;
+  margin-top: $spacing-2xl;
+  
+  h3 {
+    font-size: $font-size-xl;
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+  }
+}

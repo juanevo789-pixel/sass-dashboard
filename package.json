@@ -1,0 +1,25 @@
+{
+  "name": "responsive-sass-dashboard",
+  "version": "1.0.0",
+  "description": "A comprehensive responsive dashboard built with SASS showcasing variables, mixins, imports, and extend rules",
+  "main": "index.html",
+  "scripts": {
+    "sass": "sass scss/styles.scss css/styles.css",
+    "sass:watch": "sass --watch scss:css",
+    "sass:build": "sass --style=compressed scss/styles.scss css/styles.css",
+    "dev": "npm run sass:watch"
+  },
+  "keywords": [
+    "sass",
+    "scss",
+    "dashboard",
+    "responsive",
+    "css",
+    "frontend"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "sass": "^1.69.5"
+  }
+}

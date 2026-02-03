@@ -1,0 +1,110 @@
+// ============================================
+// HEADER COMPONENT
+// ============================================
+
+.header {
+  background-color: $bg-primary;
+  border-bottom: 1px solid $border-color;
+  box-shadow: $shadow-sm;
+  height: $header-height;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__container {
+  @include flex-between;
+  height: 100%;
+  padding: 0 $spacing-lg;
+  max-width: 100%;
+}
+
+.header__logo {
+  h1 {
+    @include heading-style($font-size-xl, $font-weight-bold);
+    color: $primary-color;
+  }
+}
+
+// ============================================
+// HEADER NAVIGATION
+// ============================================
+
+.header__nav {
+  @include flex-center;
+  gap: $spacing-2xl;
+  
+  // Hide on mobile
+  @media (max-width: $breakpoint-md - 1px) {
+    display: none;
+  }
+}
+
+.nav-list {
+  @include flex-center;
+  list-style: none;
+  gap: $spacing-2xl;
+}
+
+.nav-link {
+  color: $text-secondary;
+  font-weight: $font-weight-medium;
+  font-size: $font-size-base;
+  position: relative;
+  transition: color $transition-base;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: $primary-color;
+    transition: width $transition-base;
+  }
+  
+  &:hover {
+    color: $primary-color;
+    
+    &::after {
+      width: 100%;
+    }
+  }
+}
+
+// ============================================
+// USER SECTION
+// ============================================
+
+.header__user {
+  @include flex-center;
+  gap: $spacing-md;
+}
+
+.user-name {
+  color: $text-primary;
+  font-weight: $font-weight-medium;
+  display: none;
+  
+  @include breakpoint('sm') {
+    display: block;
+  }
+}
+
+.user-avatar {
+  @include flex-center;
+  width: 40px;
+  height: 40px;
+  border-radius: $radius-full;
+  background: linear-gradient(135deg, $primary-color, $primary-light);
+  color: $white;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  transition: transform $transition-base;
+  
+  &:hover {
+    transform: scale(1.1);
+  }
+}
